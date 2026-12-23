@@ -46,6 +46,16 @@ a:hover {
   padding: 24px;
 }
 
+.featured-project {
+  width: min(100%, 400px);
+  flex: none;
+  margin: 0 auto 24px;
+}
+
+.featured-project img {
+  aspect-ratio: 1 / 0.5625;
+}
+
 .project-grid {
   display: flex;
   gap: 24px;
@@ -130,16 +140,15 @@ h1 {
 }
 
 .projects-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  display: block;
 }
 
 .project-scroll-toggle {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
+  width: fit-content;
+  margin: 16px 0 0;
   border: 1px solid #ff5c72;
   border-radius: 999px;
   background: #1f1f27;
@@ -152,4 +161,9 @@ h1 {
 .project-scroll-toggle:hover {
   background: #ff5c72;
   color: #1f1f27;
+}
+
+.project-scroll-icon {
+  width: 20px;
+  height: 20px;
 }

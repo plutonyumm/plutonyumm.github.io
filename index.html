@@ -20,10 +20,14 @@
 
         <div class="projects-heading">
             <h2>projects i made</h2>
-            <button id="project-scroll-toggle" class="project-scroll-toggle" type="button" aria-label="Pause project carousel">
-                <i class="ph ph-pause" aria-hidden="true"></i>
-                <span>pause</span>
-            </button>
+        </div>
+
+        <div class="card featured-project">
+            <img src="images/hackpad.png" alt="hackpad preview">
+            <div class="card-content">
+                <h3><a href="https://github.com/plutonyumm/hackpad">hackpad</a></h3>
+                <p>a physical binary to ascii converter made with circuitpython</p>
+            </div>
         </div>
 
         <div class="project-grid">
@@ -60,6 +64,11 @@
             </div>
         </div>
 
+        <button id="project-scroll-toggle" class="project-scroll-toggle" type="button" aria-label="Pause project carousel">
+            <img class="project-scroll-icon" src="https://icons.hackclub.com/api/icons/0xfff6eb/pause-circle" alt="" aria-hidden="true">
+            <span>pause</span>
+        </button>
+
         <h2>about me</h2>
         <p>been interested in tech ever since i was little, i daily drive arch (btw), i love breaking things and figuring out how they work.</p>
 
@@ -88,7 +97,7 @@
     <script>
         const projectGrid = document.querySelector('.project-grid');
         const projectScrollToggle = document.querySelector('#project-scroll-toggle');
-        const projectScrollIcon = projectScrollToggle.querySelector('i');
+        const projectScrollIcon = projectScrollToggle.querySelector('img');
         const projectScrollLabel = projectScrollToggle.querySelector('span');
 
         const cards = [...projectGrid.querySelectorAll('.card')];
@@ -119,13 +128,18 @@
 
         function updatePauseButton() {
             const paused = isCarouselPaused();
-            projectScrollIcon.className = paused ? 'ph ph-play' : 'ph ph-pause';
+            const iconName = paused ? 'play-circle' : 'pause-circle';
+            const iconVariant = projectScrollToggle.matches(':hover') ? '-fill' : '';
+            projectScrollIcon.src = `https://icons.hackclub.com/api/icons/0xfff6eb/${iconName}${iconVariant}`;
             projectScrollLabel.textContent = paused ? 'play' : 'pause';
             projectScrollToggle.setAttribute(
                 'aria-label',
                 paused ? 'Resume project carousel' : 'Pause project carousel'
             );
         }
+
+        projectScrollToggle.addEventListener('mouseenter', updatePauseButton);
+        projectScrollToggle.addEventListener('mouseleave', updatePauseButton);
 
         projectScrollToggle.addEventListener('click', () => {
             manuallyPaused = !manuallyPaused;
